@@ -12,6 +12,7 @@ namespace Shoman4eg\Nalog\Tests;
 use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
+use GuzzleHttp\Psr7\HttpFactory;
 use GuzzleHttp\Psr7\Response;
 use Http\Client\Common\Plugin\HeaderAppendPlugin;
 use Http\Client\Common\Plugin\LoggerPlugin;
@@ -153,5 +154,20 @@ final class HttpClientConfiguratorTest
         Assert::false(empty($logger->messages));
         Assert::string(implode("\n", $logger->messages))->contains('Sending request');
         Assert::string(implode("\n", $logger->messages))->contains('Received response');
+    }
+
+    public function testSetVersionAndEndpointRebuildConfiguredClient(): void
+    {
+        $mock = new MockHandler([new Response(200), new Response(200)]);
+        $hcc = new ClientConfigurator(new Client(['handler' => HandlerStack::create($mock)]));
+        $request = (new HttpFactory())->createRequest('GET', '/ping');
+
+        $hcc->createConfiguredClient()->sendRequest($request);
+        Assert::same((string)$mock->getLastRequest()?->getUri(), 'https://lknpd.nalog.ru/api/v1/ping');
+
+        $hcc->setEndpoint('https://example.com/api');
+        $hcc->setVersion('v2');
+        $hcc->createConfiguredClient()->sendRequest($request);
+        Assert::same((string)$mock->getLastRequest()?->getUri(), 'https://example.com/api/v2/ping');
     }
 }

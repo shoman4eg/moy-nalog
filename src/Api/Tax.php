@@ -17,10 +17,15 @@ final class Tax extends BaseHttpApi
 {
     /**
      * @throws ClientExceptionInterface
+     * @throws DomainException
      */
     public function get(): TaxModel
     {
         $response = $this->httpGet('/taxes');
+
+        if ($response->getStatusCode() >= 400) {
+            (new ErrorHandler())->handleResponse($response);
+        }
 
         return $this->hydrator->hydrate($response, TaxModel::class);
     }
@@ -28,12 +33,17 @@ final class Tax extends BaseHttpApi
     /**
      * @throws \JsonException
      * @throws ClientExceptionInterface
+     * @throws DomainException
      */
     public function history(?string $oktmo = null): HistoryRecords
     {
         $response = $this->httpPost('/taxes/history', [
             'oktmo' => $oktmo,
         ]);
+
+        if ($response->getStatusCode() >= 400) {
+            (new ErrorHandler())->handleResponse($response);
+        }
 
         return $this->hydrator->hydrate($response, HistoryRecords::class);
     }

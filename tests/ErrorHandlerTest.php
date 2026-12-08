@@ -59,4 +59,11 @@ final class ErrorHandlerTest
 
         (new ErrorHandler())->handleResponse(new Response(401, [], 'not-json'));
     }
+
+    public function testServerExceptionKeepsResponseBody(): never
+    {
+        Expect::exception(ServerException::class)->withMessage('{"message":"fail"}');
+
+        (new ErrorHandler())->handleResponse(new Response(500, [], '{"message":"fail"}'));
+    }
 }

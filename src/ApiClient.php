@@ -94,11 +94,11 @@ final class ApiClient
      */
     public static function createPhoneChallenge(string $phone): array
     {
-        $client = self::create();
-        $client->clientConfigurator->setVersion('v2');
-        $client->clientConfigurator->removePlugin(AuthenticationPlugin::class);
+        // Authenticator captures the HTTP client in the constructor, so the version must be set before it.
+        $clientConfigurator = new ClientConfigurator();
+        $clientConfigurator->setVersion('v2');
 
-        return $client->authenticator->createPhoneChallenge($phone);
+        return (new self($clientConfigurator))->authenticator->createPhoneChallenge($phone);
     }
 
     /**
@@ -162,7 +162,7 @@ final class ApiClient
         return new Api\Receipt(
             $this->getHttpClient(),
             $this->requestBuilder,
-            $this->profile ?? $this->user()->get(),
+            $this->profile ??= $this->user()->get(),
             (string)$this->clientConfigurator->getEndpoint()
         );
     }

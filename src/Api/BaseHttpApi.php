@@ -148,8 +148,6 @@ abstract class BaseHttpApi
      */
     private function createJsonBody(array $params): ?string
     {
-        $options = empty($params) ? \JSON_FORCE_OBJECT : 0;
-
-        return (\count($params) === 0) ? null : JSON::encode($params, $options);
+        return $params === [] ? null : JSON::encode($params);
     }
 }
