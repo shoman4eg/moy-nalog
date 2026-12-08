@@ -93,11 +93,13 @@ final class ClientConfigurator
     public function setEndpoint(string $endpoint): void
     {
         $this->endpoint = $endpoint;
+        $this->configurationModified = true;
     }
 
     public function setVersion(string $version): void
     {
         $this->version = $version;
+        $this->configurationModified = true;
     }
 
     public function appendPlugin(Plugin ...$plugin): void

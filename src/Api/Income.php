@@ -124,7 +124,7 @@ final class Income extends BaseHttpApi
             $query['to'] = $to->format(\DateTimeInterface::RFC3339_EXTENDED);
         }
 
-        $query['limit'] = max(self::MIN_LIST_LIMIT, min($limit, self::MAX_LIST_LIMIT));
+        $query['limit'] = max(self::MIN_LIST_LIMIT, min($limit ?? self::MAX_LIST_LIMIT, self::MAX_LIST_LIMIT));
         $query['offset'] = $offset;
 
         if ($sortBy !== null) {

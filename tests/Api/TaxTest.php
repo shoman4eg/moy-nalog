@@ -3,8 +3,11 @@ declare(strict_types=1);
 
 namespace Shoman4eg\Nalog\Tests\Api;
 
+use GuzzleHttp\Psr7\Response;
+use Shoman4eg\Nalog\Exception\Domain\ServerException;
 use Shoman4eg\Nalog\Tests\ApiTestCase;
 use Testo\Assert;
+use Testo\Expect;
 use Testo\Test;
 
 /**
@@ -134,5 +137,21 @@ final class TaxTest extends ApiTestCase
         Assert::equals($response->lastPaymentAmount, $data['lastPaymentAmount']);
         Assert::equals($response->lastPaymentDate, $data['lastPaymentDate'] ? new \DateTimeImmutable($data['lastPaymentDate']) : null);
         Assert::same($response->regions, $data['regions']);
+    }
+
+    public function testGetThrowsDomainExceptionOnError(): never
+    {
+        Expect::exception(ServerException::class);
+        $this->mock->append(new Response(500, ['Content-Type' => 'application/json'], '{"message":"fail"}'));
+
+        $this->client->tax()->get();
+    }
+
+    public function testHistoryThrowsDomainExceptionOnError(): never
+    {
+        Expect::exception(ServerException::class);
+        $this->mock->append(new Response(500, ['Content-Type' => 'application/json'], '{"message":"fail"}'));
+
+        $this->client->tax()->history();
     }
 }

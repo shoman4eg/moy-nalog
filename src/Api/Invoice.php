@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace Shoman4eg\Nalog\Api;
 
-use Brick\Math\BigDecimal;
 use Psr\Http\Client\ClientExceptionInterface;
 use Shoman4eg\Nalog\DTO;
 use Shoman4eg\Nalog\Enum;
@@ -30,9 +29,7 @@ final class Invoice extends BaseHttpApi
         Assert::greaterThan($amount, 0, 'Amount must be greater than %2$s');
         Assert::greaterThan($quantity, 0, 'Quantity must be greater than %2$s');
 
-        $amountForTotal = \is_float($amount) ? (string)$amount : $amount;
-        $quantityForTotal = \is_float($quantity) ? (string)$quantity : $quantity;
-        $totalAmount = BigDecimal::of($amountForTotal)->multipliedBy($quantityForTotal);
+        $totalAmount = (new DTO\IncomeServiceItem($name, $amount, $quantity))->getTotalAmount();
 
         $response = $this->httpPost('/invoice', [
             'paymentType' => Enum\PaymentType::ACCOUNT->value,

@@ -17,13 +17,13 @@ use Shoman4eg\Nalog\Service\Util\JSON;
  */
 final class AuthenticationPlugin implements Plugin
 {
+    /**
+     * @deprecated not used: an expired token is refreshed and the request is retried once
+     */
     public const RETRY_LIMIT = 2;
 
     /** @var array<array-key, mixed> */
     private array $accessToken;
-
-    /** @var array<string, int> */
-    private array $retryStorage = [];
 
     public function __construct(private readonly Authenticator $authenticator, string $accessToken)
     {
@@ -42,20 +42,13 @@ final class AuthenticationPlugin implements Plugin
             return $next($request);
         }
 
-        $chainIdentifier = \spl_object_hash((object)$first);
         $token = $this->accessToken['token'] ?? '';
         $header = \sprintf('Bearer %s', \is_string($token) ? $token : '');
         $request = $request->withHeader('Authorization', $header);
 
         return $next($request)->then(
-            function (ResponseInterface $response) use ($request, $next, $first, $chainIdentifier) {
-                if (!\array_key_exists($chainIdentifier, $this->retryStorage)) {
-                    $this->retryStorage[$chainIdentifier] = 0;
-                }
-
-                if ($response->getStatusCode() !== 401 || $this->retryStorage[$chainIdentifier] >= self::RETRY_LIMIT) {
-                    unset($this->retryStorage[$chainIdentifier]);
-
+            function (ResponseInterface $response) use ($request, $next) {
+                if ($response->getStatusCode() !== 401) {
                     return $response;
                 }
 
@@ -74,10 +67,8 @@ final class AuthenticationPlugin implements Plugin
                 $header = \sprintf('Bearer %s', \is_string($newToken) ? $newToken : '');
                 $request = $request->withHeader('Authorization', $header);
 
-                // Retry
-                ++$this->retryStorage[$chainIdentifier];
-
-                return $this->handleRequest($request, $next, $first)->wait();
+                // Retry once with the new token
+                return $next($request)->wait();
             }
         );
     }

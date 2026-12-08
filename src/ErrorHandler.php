@@ -19,12 +19,12 @@ final class ErrorHandler
         throw match ($response->getStatusCode()) {
             400 => new DomainExceptions\ValidationException($body),
             401 => new DomainExceptions\UnauthorizedException($body),
-            403 => new DomainExceptions\ForbiddenException(),
-            404 => new DomainExceptions\NotFoundException(),
+            403 => new DomainExceptions\ForbiddenException($body),
+            404 => new DomainExceptions\NotFoundException($body),
             406 => new DomainExceptions\ClientException('Wrong Accept headers'),
             422 => new DomainExceptions\PhoneException($body),
-            500 => new DomainExceptions\ServerException(),
-            default => new DomainExceptions\UnknownErrorException(),
+            500 => new DomainExceptions\ServerException($body),
+            default => new DomainExceptions\UnknownErrorException($body),
         };
     }
 }

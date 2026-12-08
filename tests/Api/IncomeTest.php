@@ -236,7 +236,7 @@ final class IncomeTest extends ApiTestCase
      * @throws DomainException
      */
     #[DataProvider('listLimitClampDataProvider')]
-    public function testListLimitClamped(int $limit, int $expected): void
+    public function testListLimitClamped(?int $limit, int $expected): void
     {
         $this->appendSuccessJson([
             'currentOffset' => 0,
@@ -257,6 +257,7 @@ final class IncomeTest extends ApiTestCase
         yield 'below min' => [0, 1];
         yield 'above max' => [200, 100];
         yield 'within range' => [50, 50];
+        yield 'null falls back to max' => [null, 100];
     }
 
     /**
