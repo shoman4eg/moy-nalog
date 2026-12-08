@@ -8,3 +8,5 @@
 /tests/                 export-ignore
 /phpstan.neon.dist      export-ignore
 /testo.php              export-ignore
+/release-please-config.json   export-ignore
+/.release-please-manifest.json export-ignore
