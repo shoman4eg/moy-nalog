@@ -1,0 +1,26 @@
+{
+    "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+    "bootstrap-sha": "f7e5b878507e7299e7f2d64875421f578d33d21e",
+    "packages": {
+        ".": {
+            "release-type": "php",
+            "include-v-in-tag": false,
+            "include-component-in-tag": false,
+            "pull-request-title-pattern": "chore: release ${version}",
+            "changelog-sections": [
+                {"type": "feat", "section": "Добавлено"},
+                {"type": "fix", "section": "Исправлено"},
+                {"type": "perf", "section": "Производительность"},
+                {"type": "revert", "section": "Откаты"},
+                {"type": "deps", "section": "Зависимости"},
+                {"type": "docs", "section": "Документация"},
+                {"type": "refactor", "section": "Рефакторинг"},
+                {"type": "test", "section": "Тесты"},
+                {"type": "build", "section": "Разработка"},
+                {"type": "ci", "section": "Разработка"},
+                {"type": "chore", "section": "Разработка"},
+                {"type": "style", "section": "Стиль", "hidden": true}
+            ]
+        }
+    }
+}
