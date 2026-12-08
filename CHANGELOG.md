@@ -4,6 +4,36 @@
 Все заметные изменения в этом проекте будут задокументированы в этом файле.
 <!--- END HEADER -->
 
+## [1.1.0](https://github.com/shoman4eg/moy-nalog/compare/1.0.4...1.1.0) (2026-12-08)
+
+
+### Добавлено
+
+* исключения 403/404/500/прочие содержат тело ответа сервера ([5822377](https://github.com/shoman4eg/moy-nalog/commit/5822377e278b1af70506e8d56176e2cee94c3e8e))
+
+
+### Исправлено
+
+* AuthenticationPlugin не накапливает счётчики повторов в долгоживущих процессах ([5822377](https://github.com/shoman4eg/moy-nalog/commit/5822377e278b1af70506e8d56176e2cee94c3e8e))
+* ClientConfigurator::setVersion() и setEndpoint() применяются после создания HTTP-клиента ([5822377](https://github.com/shoman4eg/moy-nalog/commit/5822377e278b1af70506e8d56176e2cee94c3e8e))
+* createPhoneChallenge() обращается к /api/v2/auth/challenge/sms/start (раньше setVersion('v2') игнорировался) ([5822377](https://github.com/shoman4eg/moy-nalog/commit/5822377e278b1af70506e8d56176e2cee94c3e8e))
+* income()-&gt;list(limit: null) возвращает до 100 записей вместо 1 ([5822377](https://github.com/shoman4eg/moy-nalog/commit/5822377e278b1af70506e8d56176e2cee94c3e8e))
+* tax()-&gt;get() и tax()-&gt;history() бросают доменное исключение вместо TypeError ([5822377](https://github.com/shoman4eg/moy-nalog/commit/5822377e278b1af70506e8d56176e2cee94c3e8e))
+
+
+### Производительность
+
+* receipt() запрашивает профиль не более одного раза ([5822377](https://github.com/shoman4eg/moy-nalog/commit/5822377e278b1af70506e8d56176e2cee94c3e8e))
+
+
+### Разработка
+
+* AuthenticationPlugin::RETRY_LIMIT помечена deprecated ([5822377](https://github.com/shoman4eg/moy-nalog/commit/5822377e278b1af70506e8d56176e2cee94c3e8e))
+* automate releases with release-please ([#62](https://github.com/shoman4eg/moy-nalog/issues/62)) ([ba9aa43](https://github.com/shoman4eg/moy-nalog/commit/ba9aa438558d8e85dd6d0998234adddeeeb83ef9))
+* collect test coverage and upload it to Codecov ([#61](https://github.com/shoman4eg/moy-nalog/issues/61)) ([b8907aa](https://github.com/shoman4eg/moy-nalog/commit/b8907aa644bb292980cccf37cb89adf25cf53072))
+* raise minimal guzzle/psr7 versions and bump php-cs-fixer ([#59](https://github.com/shoman4eg/moy-nalog/issues/59)) ([a4f2085](https://github.com/shoman4eg/moy-nalog/commit/a4f2085b170715cd13bb40a5a6bdec9d709882bf))
+* run workflows on master and replace Scrutinizer badge ([#60](https://github.com/shoman4eg/moy-nalog/issues/60)) ([4b72f7d](https://github.com/shoman4eg/moy-nalog/commit/4b72f7d565b37c77c771546e919427908d4a5a6f))
+
 ## [1.0.4](https://github.com/shoman4eg/moy-nalog/compare/1.0.3...1.0.4) (2026-10-14)
 
 > Технический релиз: только изменение ограничения зависимости, публичный API и поведение не затронуты — обновление безопасно для всех пользователей.
